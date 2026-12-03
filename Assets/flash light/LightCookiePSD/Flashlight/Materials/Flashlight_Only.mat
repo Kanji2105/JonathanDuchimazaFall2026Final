@@ -55,11 +55,11 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Alpha: 0.027777778
+    - _Alpha: 0.01
     - _Density: 1
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Range: 5.0471973
+    - _Range: 6.443461
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
