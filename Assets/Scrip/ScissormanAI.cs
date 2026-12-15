@@ -14,15 +14,21 @@ public class ScissormanAI : MonoBehaviour
     public float runSpeed = 5f;
 
     [Header("Patrolling")]
-    public float patrolRadius = 35f;
+    public float patrolRadius = 200f;
     public float minIdleTime = 2f;
     public float maxIdleTime = 5f;
+
+    [Header("Player Death")]
+    public float killRange = 1f;
+    public JumpscareController jumpscareController;
 
     private NavMeshAgent agent;
     private Animator animator;
 
     private bool playerDetected = false;
     private bool isWaiting = false;
+    private bool hasKilledPlayer = false;
+
     private float idleTimer;
 
     void Start()
@@ -36,6 +42,9 @@ public class ScissormanAI : MonoBehaviour
 
     void Update()
     {
+        if (hasKilledPlayer)
+            return;
+
         if (player == null || !agent.isOnNavMesh)
             return;
 
@@ -46,6 +55,13 @@ public class ScissormanAI : MonoBehaviour
             transform.position,
             player.position
         );
+
+        // PLAYER DEATH
+        if (distance <= killRange)
+        {
+            KillPlayer();
+            return;
+        }
 
         if (distance <= chaseRange)
         {
@@ -61,6 +77,31 @@ public class ScissormanAI : MonoBehaviour
             }
 
             Patrol();
+        }
+    }
+
+    void KillPlayer()
+    {
+        if (hasKilledPlayer)
+            return;
+
+        hasKilledPlayer = true;
+
+        agent.isStopped = true;
+        agent.ResetPath();
+
+        animator.SetBool("IsWalking", false);
+        animator.SetBool("IsRunning", false);
+
+        if (jumpscareController != null)
+        {
+            jumpscareController.PlayJumpscare();
+        }
+        else
+        {
+            Debug.LogError(
+                "JumpscareController is not assigned!"
+            );
         }
     }
 

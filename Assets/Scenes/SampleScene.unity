@@ -383,6 +383,7 @@ RectTransform:
   - {fileID: 297065718}
   - {fileID: 371412332}
   - {fileID: 535179040}
+  - {fileID: 1415860449}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -6316,7 +6317,7 @@ Transform:
   m_GameObject: {fileID: 337307208}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 518.43054, y: 22.85, z: 269.46}
+  m_LocalPosition: {x: 525.2, y: 36.31, z: 351.1}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6362,9 +6363,11 @@ MonoBehaviour:
   runRange: 7
   walkSpeed: 3
   runSpeed: 7
-  patrolRadius: 35
+  patrolRadius: 200
   minIdleTime: 2
   maxIdleTime: 5
+  killRange: 3
+  jumpscareController: {fileID: 944047624}
 --- !u!1 &339266940
 GameObject:
   m_ObjectHideFlags: 0
@@ -19440,6 +19443,7 @@ GameObject:
   m_Component:
   - component: {fileID: 944047623}
   - component: {fileID: 944047622}
+  - component: {fileID: 944047624}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -19479,6 +19483,32 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &944047624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 944047621}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d6cd68bdd82d9f42968273ddd3dfe01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JumpscareController
+  jumpscareImage: {fileID: 1415860447}
+  frames:
+  - {fileID: -8039140348140396705, guid: 42a6c69b58f3c7741a4674b743182446, type: 3}
+  - {fileID: -497598772843813270, guid: 5bbe725f6f0862345b1aff716923fdf4, type: 3}
+  - {fileID: -1775782470526768667, guid: d460739e7b3f0c149a993ac4896eedf4, type: 3}
+  - {fileID: -8318653346851087728, guid: 8e2e629d30cb5b842b45830828002f9c, type: 3}
+  - {fileID: 742814919990615014, guid: d1b2a370c00691144aea1e2fa1162933, type: 3}
+  - {fileID: 5560459806257375639, guid: ee1a7bf3c6da8924fbfbc5527858f86c, type: 3}
+  - {fileID: 3703240753046111585, guid: cbe3c0bd2af7c9f4da0505f80a8798c7, type: 3}
+  - {fileID: -1608280488735076962, guid: 2632b30a46a8a3547ae23bb3483d2311, type: 3}
+  - {fileID: 3164273331592932625, guid: 244bd2a229329564a9e867a8093693bd, type: 3}
+  frameDuration: 0.1
+  audioSource: {fileID: 0}
+  jumpscareSound: {fileID: 0}
 --- !u!1001 &946341806
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27157,6 +27187,81 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 190393d20a86684458856ba2f330a805, type: 3}
+--- !u!1 &1415860446
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1415860449}
+  - component: {fileID: 1415860448}
+  - component: {fileID: 1415860447}
+  m_Layer: 5
+  m_Name: JumpScare
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &1415860447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1415860446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -8039140348140396705, guid: 42a6c69b58f3c7741a4674b743182446, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1415860448
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1415860446}
+  m_CullTransparentMesh: 1
+--- !u!224 &1415860449
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1415860446}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 28733913}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &1416091039
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41259,7 +41364,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2047996021498338768, guid: 4265f47a8fb95814a8c7c99324df84c1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 584.4501
+      value: 585.171
       objectReference: {fileID: 0}
     - target: {fileID: 2047996021498338768, guid: 4265f47a8fb95814a8c7c99324df84c1, type: 3}
       propertyPath: m_LocalPosition.y
@@ -41267,7 +41372,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2047996021498338768, guid: 4265f47a8fb95814a8c7c99324df84c1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 393.94824
+      value: 393.59
       objectReference: {fileID: 0}
     - target: {fileID: 2047996021498338768, guid: 4265f47a8fb95814a8c7c99324df84c1, type: 3}
       propertyPath: m_LocalRotation.w
