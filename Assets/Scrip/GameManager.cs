@@ -12,9 +12,14 @@ public class GameManager : MonoBehaviour
     public TMP_Text pageCounter;
     public TMP_Text objectiveText;
 
+    public EscapeSequence escapeSequence;
+
     void Awake()
     {
         Instance = this;
+
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
     }
 
     void Start()
@@ -81,5 +86,10 @@ public class GameManager : MonoBehaviour
 
         if (objectiveText != null)
             objectiveText.text = "You escaped!";
+
+        if (escapeSequence != null)
+        {
+            escapeSequence.PlayEscape();
+        }
     }
 }

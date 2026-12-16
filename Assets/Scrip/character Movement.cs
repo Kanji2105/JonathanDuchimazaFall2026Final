@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using TMPro;
 
@@ -38,6 +37,34 @@ public class SimplePlayerMove : MonoBehaviour
 
     private float fullBarHeight;
 
+    [Header("Player Audio Sources")]
+    public AudioSource footstepAudio;
+    public AudioSource breathingAudio;
+
+    [Header("Footstep Sounds")]
+    public AudioClip walkingSound;
+    public AudioClip runningSound;
+
+    [Header("Breathing Sounds")]
+    public AudioClip normalBreathing;
+    public AudioClip runningBreathing;
+
+    [Header("Audio Volume")]
+    [Range(0f, 1f)]
+    public float walkingVolume = 1f;
+
+    [Range(0f, 1f)]
+    public float runningVolume = 1f;
+
+    [Range(0f, 1f)]
+    public float crouchingVolume = 0.3f;
+
+    [Range(0f, 1f)]
+    public float normalBreathingVolume = 0.5f;
+
+    [Range(0f, 1f)]
+    public float runningBreathingVolume = 0.7f;
+
     void Start()
     {
         currentStamina = maxStamina;
@@ -59,7 +86,10 @@ public class SimplePlayerMove : MonoBehaviour
     void Update()
     {
         if (Time.timeScale == 0f)
+        {
+            StopPlayerAudio();
             return;
+        }
 
         UpdateCrouch();
 
@@ -89,6 +119,7 @@ public class SimplePlayerMove : MonoBehaviour
         transform.position += move * currentSpeed * Time.deltaTime;
 
         UpdateStamina();
+        UpdatePlayerAudio(isMoving);
     }
 
     void UpdateCrouch()
@@ -207,6 +238,107 @@ public class SimplePlayerMove : MonoBehaviour
             staminaText.text =
                 "Stamina: " + Mathf.CeilToInt(percentage * 100f) + "%";
         }
+    }
+
+    void UpdatePlayerAudio(bool isMoving)
+    {
+        if (!isMoving)
+        {
+            StopPlayerAudio();
+            return;
+        }
+
+        if (isCrouching)
+        {
+            PlayLoop(
+                footstepAudio,
+                walkingSound,
+                crouchingVolume,
+                0.7f
+            );
+
+            PlayLoop(
+                breathingAudio,
+                normalBreathing,
+                normalBreathingVolume,
+                1f
+            );
+        }
+        else if (isSprinting)
+        {
+            PlayLoop(
+                footstepAudio,
+                runningSound,
+                runningVolume,
+                1f
+            );
+
+            PlayLoop(
+                breathingAudio,
+                runningBreathing,
+                runningBreathingVolume,
+                1f
+            );
+        }
+        else
+        {
+            PlayLoop(
+                footstepAudio,
+                walkingSound,
+                walkingVolume,
+                1f
+            );
+
+            PlayLoop(
+                breathingAudio,
+                normalBreathing,
+                normalBreathingVolume,
+                1f
+            );
+        }
+    }
+
+    void PlayLoop(
+        AudioSource source,
+        AudioClip clip,
+        float volume,
+        float pitch)
+    {
+        if (source == null)
+            return;
+
+        if (clip == null)
+        {
+            source.Stop();
+            return;
+        }
+
+        source.volume = volume;
+        source.pitch = pitch;
+        source.loop = true;
+
+        if (source.clip != clip)
+        {
+            source.Stop();
+            source.clip = clip;
+        }
+
+        if (!source.isPlaying)
+            source.Play();
+    }
+
+    void StopPlayerAudio()
+    {
+        if (footstepAudio != null && footstepAudio.isPlaying)
+            footstepAudio.Stop();
+
+        if (breathingAudio != null && breathingAudio.isPlaying)
+            breathingAudio.Stop();
+    }
+
+    void OnDisable()
+    {
+        StopPlayerAudio();
     }
 
     void OnCollisionEnter(Collision col)

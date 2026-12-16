@@ -22,6 +22,40 @@ public class ScissormanAI : MonoBehaviour
     public float killRange = 1f;
     public JumpscareController jumpscareController;
 
+    [Header("Audio Sources")]
+    public AudioSource walkingAudio;
+    public AudioSource grassAudio;
+    public AudioSource scissorsAudio;
+    public AudioSource laughAudio;
+
+    [Header("Audio Volume")]
+    [Range(0f, 1f)]
+    public float walkingVolume = 1f;
+
+    [Range(0f, 1f)]
+    public float grassVolume = 1f;
+
+    [Range(0f, 1f)]
+    public float scissorsVolume = 1f;
+
+    [Range(0f, 1f)]
+    public float laughVolume = 1f;
+
+    [Header("Audio Speed")]
+    public float walkingPitch = 1f;
+    public float runningPitch = 1.5f;
+
+    [Header("Scissors Timing")]
+    public float minScissorsTime = 2f;
+    public float maxScissorsTime = 5f;
+
+    [Header("Laughter Timing")]
+    public float minLaughTime = 15f;
+    public float maxLaughTime = 30f;
+
+    private float scissorsTimer;
+    private float laughTimer;
+
     private NavMeshAgent agent;
     private Animator animator;
 
@@ -36,20 +70,28 @@ public class ScissormanAI : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponentInChildren<Animator>();
 
+        scissorsTimer = Random.Range(
+            minScissorsTime, maxScissorsTime
+        );
+
+        laughTimer = Random.Range(
+            minLaughTime, maxLaughTime
+        );
+
         if (agent.isOnNavMesh)
             FindPatrolPoint();
     }
 
     void Update()
     {
-        if (hasKilledPlayer)
+        if (hasKilledPlayer ||
+            player == null ||
+            !agent.isOnNavMesh ||
+            Time.timeScale == 0f)
+        {
+            StopAllAudio();
             return;
-
-        if (player == null || !agent.isOnNavMesh)
-            return;
-
-        if (Time.timeScale == 0f)
-            return;
+        }
 
         float distance = Vector3.Distance(
             transform.position,
@@ -78,6 +120,8 @@ public class ScissormanAI : MonoBehaviour
 
             Patrol();
         }
+
+        UpdateEnemyAudio();
     }
 
     void KillPlayer()
@@ -92,6 +136,8 @@ public class ScissormanAI : MonoBehaviour
 
         animator.SetBool("IsWalking", false);
         animator.SetBool("IsRunning", false);
+
+        StopAllAudio();
 
         if (jumpscareController != null)
         {
@@ -112,6 +158,8 @@ public class ScissormanAI : MonoBehaviour
             playerDetected = true;
             isWaiting = false;
             animator.SetTrigger("Seeplayer");
+
+            PlayLaugh();
         }
 
         agent.isStopped = false;
@@ -215,5 +263,125 @@ public class ScissormanAI : MonoBehaviour
             minIdleTime,
             maxIdleTime
         );
+    }
+
+    // ENEMY AUDIO
+
+    void UpdateEnemyAudio()
+    {
+        bool isMoving =
+            !agent.isStopped &&
+            agent.velocity.sqrMagnitude > 0.01f;
+
+        bool isRunning =
+            animator.GetBool("IsRunning");
+
+        float currentPitch = isRunning
+            ? runningPitch
+            : walkingPitch;
+
+        if (isMoving)
+        {
+            PlayMovementAudio(
+                walkingAudio,
+                walkingVolume,
+                currentPitch
+            );
+
+            PlayMovementAudio(
+                grassAudio,
+                grassVolume,
+                currentPitch
+            );
+
+            scissorsTimer -= Time.deltaTime;
+
+            if (scissorsTimer <= 0f)
+            {
+                if (scissorsAudio != null &&
+                    scissorsAudio.clip != null &&
+                    !scissorsAudio.isPlaying)
+                {
+                    scissorsAudio.loop = false;
+                    scissorsAudio.volume = scissorsVolume;
+                    scissorsAudio.pitch =
+                        isRunning ? 1.2f : 1f;
+
+                    scissorsAudio.Play();
+                }
+
+                scissorsTimer = Random.Range(
+                    minScissorsTime,
+                    maxScissorsTime
+                );
+            }
+        }
+        else
+        {
+            StopAudio(walkingAudio);
+            StopAudio(grassAudio);
+            StopAudio(scissorsAudio);
+        }
+
+        laughTimer -= Time.deltaTime;
+
+        if (laughTimer <= 0f)
+        {
+            PlayLaugh();
+        }
+    }
+
+    void PlayMovementAudio(
+        AudioSource source,
+        float volume,
+        float pitch)
+    {
+        if (source == null || source.clip == null)
+            return;
+
+        source.loop = true;
+        source.volume = volume;
+        source.pitch = pitch;
+
+        if (!source.isPlaying)
+            source.Play();
+    }
+
+    void PlayLaugh()
+    {
+        if (laughAudio != null &&
+            laughAudio.clip != null &&
+            !laughAudio.isPlaying)
+        {
+            laughAudio.loop = false;
+            laughAudio.volume = laughVolume;
+            laughAudio.pitch = 1f;
+
+            laughAudio.Play();
+        }
+
+        laughTimer = Random.Range(
+            minLaughTime,
+            maxLaughTime
+        );
+    }
+
+    void StopAudio(AudioSource source)
+    {
+        if (source != null && source.isPlaying)
+            source.Stop();
+    }
+
+    void StopAllAudio()
+    {
+        StopAudio(walkingAudio);
+        StopAudio(grassAudio);
+        StopAudio(scissorsAudio);
+        StopAudio(laughAudio);
+    }
+
+    void OnDisable()
+    {
+        StopAllAudio();
     }
 }
