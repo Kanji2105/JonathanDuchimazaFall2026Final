@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
@@ -7,7 +8,7 @@ public class JumpscareController : MonoBehaviour
     [Header("Jumpscare Animation")]
     public Image jumpscareImage;
     public Sprite[] frames;
-    public float frameDuration = 0.1f;
+    public float frameDuration = 0.4f;
 
     [Header("Jumpscare Audio")]
     public AudioSource audioSource;
@@ -27,22 +28,23 @@ public class JumpscareController : MonoBehaviour
     {
         Time.timeScale = 0f;
 
-        jumpscareImage.gameObject.SetActive(true);
+        // Pause all gameplay audio
+        AudioListener.pause = true;
 
+        // Allow jumpscare audio to play
         if (audioSource != null && jumpscareSound != null)
         {
+            audioSource.ignoreListenerPause = true;
             audioSource.PlayOneShot(jumpscareSound);
         }
+
+        jumpscareImage.gameObject.SetActive(true);
 
         foreach (Sprite frame in frames)
         {
             jumpscareImage.sprite = frame;
-
-            yield return new WaitForSecondsRealtime(
-                frameDuration);
+            yield return new WaitForSecondsRealtime(frameDuration);
         }
-
-       
 
         Debug.Log("YOU DIED");
     }
